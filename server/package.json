@@ -1,0 +1,29 @@
+{
+  "name": "taskflow-pro-server",
+  "version": "1.0.0",
+  "description": "Node.js + Express + PostgreSQL REST API for TaskFlow Pro",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "node --test test/*.test.js",
+    "db:init": "node -e \"require('dotenv').config(); const fs=require('fs'); const {pool}=require('./src/db'); pool.query(fs.readFileSync('schema.sql','utf8')).then(()=>{console.log('Schema initialized'); process.exit(0);}).catch(e=>{console.error(e); process.exit(1);})\""
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-validator": "^7.3.2",
+    "firebase-admin": "^13.4.0",
+    "helmet": "^7.1.0",
+    "pg": "^8.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

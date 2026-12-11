@@ -1,0 +1,16 @@
+# Local secrets and environment configuration
+**/.env
+**/.env.*
+!**/.env.example
+**/*service-account*.json
+**/*firebase-admin*.json
+*.pem
+
+# Local dependencies and Vercel project links
+**/node_modules/
+**/.vercel/
+
+# OS and package-manager files
+.DS_Store
+**/.DS_Store
+npm-debug.log*
